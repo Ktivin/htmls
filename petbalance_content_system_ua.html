@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Balance Content Plan</title>
+  <style>
+    :root {
+      --bg: #f5efe6;
+      --paper: rgba(255, 252, 246, 0.92);
+      --paper-strong: #fffaf2;
+      --text: #2f241f;
+      --muted: #77635a;
+      --line: rgba(122, 93, 73, 0.16);
+      --accent: #d96f32;
+      --accent-soft: rgba(217, 111, 50, 0.14);
+      --accent-2: #3f7d6b;
+      --shadow: 0 24px 70px rgba(78, 52, 38, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(217, 111, 50, 0.20), transparent 28%),
+        radial-gradient(circle at top right, rgba(63, 125, 107, 0.20), transparent 22%),
+        linear-gradient(180deg, #f7f1e7 0%, #f2ebdf 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      padding: 40px 24px 56px;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.78), rgba(255,248,239,0.96));
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      max-width: 9ch;
+    }
+
+    .lead {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .sheets {
+      display: grid;
+      gap: 22px;
+    }
+
+    .sheet-card {
+      background: var(--paper);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .sheet-card__meta {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .sheet-card h2 {
+      margin: 10px 0 6px;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.05;
+    }
+
+    .sheet-card__stats {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--paper-strong);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 760px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, #fff2e6, #ffe9d6);
+      color: #6d3b1e;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(217, 111, 50, 0.22);
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: rgba(255, 248, 239, 0.72);
+    }
+
+    tbody tr:hover td {
+      background: rgba(217, 111, 50, 0.08);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cell-day {
+      width: 74px;
+      font-weight: 800;
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+
+    .table-link {
+      color: var(--accent-2);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(63, 125, 107, 0.35);
+    }
+
+    .table-link:hover {
+      color: var(--accent);
+      border-bottom-color: rgba(217, 111, 50, 0.5);
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding: 18px 14px 32px;
+      }
+
+      .hero,
+      .sheet-card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Pet Balance • Excel to HTML</div>
+      <h1>Контент-план у зручному вигляді</h1>
+      <p class="lead">Охайна локальна HTML-версія книги: окремі блоки по кожному листу, чиста типографіка, адаптивна ширина та зручне читання великих таблиць.</p>
+    </section>
+
+    <section class="sheets">
+      <article class='sheet-card'>
+  <div class='sheet-card__meta'>Лист</div>
+  <h2>Post Types Library</h2>
+  <div class='sheet-card__stats'>7 рядків • 5 колонок</div>
+  <div class='table-wrap'>
+    <table>
+      <thead>
+        <tr><th>Template / Post Type</th><th>Use Case</th><th>Structure</th><th>Default CTA</th><th>Visual</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Symptoms Carousel</td><td>Симптоми, сигнали болю, ознаки стресу</td><td>Слайд 1: назва проблеми | Слайд 2: симптом 1 | Слайд 3: симптом 2 | Слайд 4: симптом 3 | Слайд 5: CTA</td><td>Збережіть пост і переходьте в бот у шапці профілю</td><td><a class='table-link' href='content_system/visual_templates.html#symptoms-carousel'>Open</a></td></tr>
+        <tr><td>Myth / Fact</td><td>Розбір популярних міфів, хибних порад, інтернет-страшилок</td><td>Кадр 1: провокаційний хук | Кадр 2: МІФ | Кадр 3: ФАКТ | Кадр 4: коротке пояснення | Кадр 5: CTA</td><td>Надішліть цей розбір знайомому власнику й переходьте в бот</td><td><a class='table-link' href='content_system/visual_templates.html#myth-fact'>Open</a></td></tr>
+        <tr><td>Behavior Explainer</td><td>Пояснення поведінки, причин, тригерів, логіки дій тварини</td><td>Хук | Проблема | 3 причини | Що робити власнику | CTA</td><td>Перейдіть у бот і отримайте підказку, що робити далі</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Open</a></td></tr>
+        <tr><td>Checklist</td><td>Термінові симптоми, списки ризиків, перевірки перед дією</td><td>Заголовок | Пункт 1 | Пункт 2 | Пункт 3 | CTA</td><td>Збережіть чеклист і запишіться через бот, якщо впізнали ситуацію</td><td><a class='table-link' href='content_system/visual_templates.html#checklist'>Open</a></td></tr>
+        <tr><td>Case Story</td><td>Реальні консультації, історії трансформації, довіра</td><td>Проблема | Що помітив власник | Що виявили | Що допомогло | CTA</td><td>Напишіть &#171;КЕЙС&#187; у директ або переходьте в бот</td><td><a class='table-link' href='content_system/visual_templates.html#case-story'>Open</a></td></tr>
+        <tr><td>Quick Tips</td><td>Поради, добірки, FAQ, сторіс-інтерактив, легкий експертний контент</td><td>Хук | Порада 1 | Порада 2 | Порада 3 | CTA</td><td>Збережіть добірку і переходьте в бот у шапці профілю</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Open</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+<article class='sheet-card'>
+  <div class='sheet-card__meta'>Лист</div>
+  <h2>Аналіз аудиторії</h2>
+  <div class='sheet-card__stats'>14 рядків • 2 колонок</div>
+  <div class='table-wrap'>
+    <table>
+      <thead>
+        <tr><th>Категорія</th><th>Опис</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Біль</td><td>Дивна поведінка тварини, власник не розуміє причину</td></tr>
+        <tr><td>Біль</td><td>Страх пропустити симптоми хвороби</td></tr>
+        <tr><td>Біль</td><td>Занадто багато суперечливої інформації в інтернеті</td></tr>
+        <tr><td>Біль</td><td>Незрозуміло до якого спеціаліста звернутись</td></tr>
+        <tr><td>Біль</td><td>Немає швидкого доступу до ветеринарного лікаря</td></tr>
+        <tr><td>Бажання</td><td>Щоб улюбленець був здоровий</td></tr>
+        <tr><td>Бажання</td><td>Щоб улюбленець був слухняний</td></tr>
+        <tr><td>Бажання</td><td>Швидко отримати відповідь від спеціаліста</td></tr>
+        <tr><td>Бажання</td><td>Не витрачати гроші даремно</td></tr>
+        <tr><td>Тригер</td><td>Страх за здоров&#39;я тварини</td></tr>
+        <tr><td>Тригер</td><td>Помилки власників</td></tr>
+        <tr><td>Тригер</td><td>Факти які люди не знають</td></tr>
+        <tr><td>Тригер</td><td>Швидкі та корисні поради</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+<article class='sheet-card'>
+  <div class='sheet-card__meta'>Лист</div>
+  <h2>Стратегії росту</h2>
+  <div class='sheet-card__stats'>6 рядків • 2 колонок</div>
+  <div class='table-wrap'>
+    <table>
+      <thead>
+        <tr><th>Стратегія</th><th>Опис</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Контент проблема → рішення</td><td>Показуємо проблему та підводимо до рішення через Telegram-бот</td></tr>
+        <tr><td>Контент помилок</td><td>Пости про помилки власників тварин</td></tr>
+        <tr><td>Мікродіагностика</td><td>Контент де люди впізнають свою ситуацію та зберігають пост</td></tr>
+        <tr><td>Експертність</td><td>Поради ветеринарних лікарів і спеціалістів з поведінки</td></tr>
+        <tr><td>Реальні історії</td><td>Кейси консультацій</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+<article class='sheet-card'>
+  <div class='sheet-card__meta'>Лист</div>
+  <h2>Контент план 30 днів</h2>
+  <div class='sheet-card__stats'>31 рядків • 10 колонок</div>
+  <div class='table-wrap'>
+    <table>
+      <thead>
+        <tr><th>День</th><th>Тема поста</th><th>Ідея</th><th>Хук</th><th>Формат</th><th>Ціль</th><th>Тип поста</th><th>Visual Link</th><th>Script Link</th><th>CTA</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class='cell-day'>1</td><td>Ознаки що собаці погано</td><td>Пояснення симптомів</td><td>90% власників не помічають ці симптоми</td><td>Карусель</td><td>Збереження</td><td>Symptoms Carousel</td><td><a class='table-link' href='content_system/visual_templates.html#symptoms-carousel'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-01.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>2</td><td>Чому собака лиже лапи</td><td>Причини поведінки</td><td>Це не просто звичка</td><td>Відео</td><td>Охоплення</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-02.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>3</td><td>Помилки виховання цуценяти</td><td>Поширені помилки</td><td>Цю помилку робить майже кожен власник</td><td>Карусель</td><td>Збереження</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-03.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>4</td><td>Історія клієнта</td><td>Реальний кейс</td><td>Собака раптово перестала їсти</td><td>Пост</td><td>Довіра</td><td>Case Story</td><td><a class='table-link' href='content_system/visual_templates.html#case-story'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-04.html'>Script</a></td><td>Напишіть &#171;ДОПОМОГА&#187; у директ або переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>5</td><td>Опитування</td><td>Проблеми аудиторії</td><td>Яка проблема зараз у вашого улюбленця?</td><td>Сторіс</td><td>Залучення</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-05.html'>Script</a></td><td>Напишіть у коментарях свою ситуацію й переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>6</td><td>Чому кішка кусається</td><td>Пояснення поведінки</td><td>Кішки не кусають просто так</td><td>Відео</td><td>Охоплення</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-06.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>7</td><td>Коли потрібен кінолог</td><td>Ознаки проблеми</td><td>Якщо собака робить це — потрібен спеціаліст</td><td>Карусель</td><td>Ліди</td><td>Checklist</td><td><a class='table-link' href='content_system/visual_templates.html#checklist'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-07.html'>Script</a></td><td>Запишіться на консультацію через бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>8</td><td>Небезпечні продукти</td><td>Список продуктів</td><td>Ці продукти можуть нашкодити собаці</td><td>Карусель</td><td>Збереження</td><td>Checklist</td><td><a class='table-link' href='content_system/visual_templates.html#checklist'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-08.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>9</td><td>Міфи про стерилізацію</td><td>Розбір міфів</td><td>Цей міф може нашкодити улюбленцю</td><td>Відео</td><td>Охоплення</td><td>Myth / Fact</td><td><a class='table-link' href='content_system/visual_templates.html#myth-fact'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-09.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>10</td><td>Ознаки стресу у тварин</td><td>Сигнали поведінки</td><td>Тварини показують стрес але люди не помічають</td><td>Карусель</td><td>Збереження</td><td>Symptoms Carousel</td><td><a class='table-link' href='content_system/visual_templates.html#symptoms-carousel'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-10.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>11</td><td>Чому собака тягне повідок</td><td>Розбір поведінки</td><td>Чому собака тягне на прогулянці</td><td>Відео</td><td>Охоплення</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-11.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>12</td><td>Ознаки болю у кішок</td><td>Приховані симптоми</td><td>Кішки добре приховують біль</td><td>Карусель</td><td>Збереження</td><td>Symptoms Carousel</td><td><a class='table-link' href='content_system/visual_templates.html#symptoms-carousel'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-12.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>13</td><td>Міні тест</td><td>Інтерактив</td><td>Чи добре ви розумієте свого улюбленця?</td><td>Сторіс</td><td>Залучення</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-13.html'>Script</a></td><td>Напишіть у коментарях свою ситуацію й переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>14</td><td>Коли звертатись до ветеринарного лікаря</td><td>Чеклист симптомів</td><td>Ці симптоми не можна ігнорувати</td><td>Карусель</td><td>Збереження</td><td>Checklist</td><td><a class='table-link' href='content_system/visual_templates.html#checklist'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-14.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>15</td><td>Реабілітація тварин</td><td>Пояснення теми</td><td>Після травм тваринам потрібне відновлення</td><td>Відео</td><td>Експертність</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-15.html'>Script</a></td><td>Поставте запитання в боті та отримайте маршрут дій від спеціаліста</td></tr>
+        <tr><td class='cell-day'>16</td><td>Помилки годування</td><td>Типові помилки</td><td>Більшість власників годують тварин неправильно</td><td>Карусель</td><td>Збереження</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-16.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>17</td><td>Розбір відео</td><td>Аналіз поведінки</td><td>Що насправді хоче сказати собака?</td><td>Відео</td><td>Залучення</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-17.html'>Script</a></td><td>Напишіть у коментарях свою ситуацію й переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>18</td><td>Як обрати спеціаліста</td><td>Поради</td><td>Не всі спеціалісти однакові</td><td>Пост</td><td>Довіра</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-18.html'>Script</a></td><td>Напишіть &#171;ДОПОМОГА&#187; у директ або переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>19</td><td>Чому кішка ігнорує лоток</td><td>Причини поведінки</td><td>Кішка робить це не просто так</td><td>Карусель</td><td>Охоплення</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-19.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>20</td><td>Ознаки тривожності у собак</td><td>Сигнали поведінки</td><td>Ваш собака може жити у стресі</td><td>Відео</td><td>Збереження</td><td>Symptoms Carousel</td><td><a class='table-link' href='content_system/visual_templates.html#symptoms-carousel'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-20.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>21</td><td>FAQ власників</td><td>Відповіді на питання</td><td>Найчастіші питання власників тварин</td><td>Карусель</td><td>Довіра</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-21.html'>Script</a></td><td>Напишіть &#171;ДОПОМОГА&#187; у директ або переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>22</td><td>Помилки дресирування</td><td>Поширені проблеми</td><td>Чому собака не слухається</td><td>Відео</td><td>Охоплення</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-22.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>23</td><td>Кейс консультації</td><td>Історія успіху</td><td>Собака боялася виходити на вулицю</td><td>Пост</td><td>Довіра</td><td>Case Story</td><td><a class='table-link' href='content_system/visual_templates.html#case-story'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-23.html'>Script</a></td><td>Напишіть &#171;ДОПОМОГА&#187; у директ або переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>24</td><td>Коли потрібна діагностика</td><td>Чеклист</td><td>Ці симптоми не можна ігнорувати</td><td>Карусель</td><td>Збереження</td><td>Checklist</td><td><a class='table-link' href='content_system/visual_templates.html#checklist'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-24.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>25</td><td>Гайд прогулянок</td><td>Поради</td><td>Як правильно гуляти з собакою</td><td>Карусель</td><td>Збереження</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-25.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>26</td><td>Нічна поведінка кішок</td><td>Пояснення поведінки</td><td>Чому кішка будить вас вночі</td><td>Відео</td><td>Охоплення</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-26.html'>Script</a></td><td>Надішліть цей пост знайомому власнику тварини й переходьте в бот за консультацією</td></tr>
+        <tr><td class='cell-day'>27</td><td>Небезпеки вдома</td><td>Список ризиків</td><td>У вашому домі можуть бути небезпечні речі</td><td>Карусель</td><td>Збереження</td><td>Checklist</td><td><a class='table-link' href='content_system/visual_templates.html#checklist'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-27.html'>Script</a></td><td>Збережіть пост і відкрийте бот у шапці профілю, якщо впізнали симптом</td></tr>
+        <tr><td class='cell-day'>28</td><td>Опитування</td><td>Проблеми аудиторії</td><td>З якою проблемою зараз ваш улюбленець?</td><td>Сторіс</td><td>Залучення</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-28.html'>Script</a></td><td>Напишіть у коментарях свою ситуацію й переходьте в бот у шапці профілю</td></tr>
+        <tr><td class='cell-day'>29</td><td>Як працює бот</td><td>Показ роботи</td><td>Запис на консультацію за 1 хвилину</td><td>Відео</td><td>Продажі</td><td>Behavior Explainer</td><td><a class='table-link' href='content_system/visual_templates.html#behavior-explainer'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-29.html'>Script</a></td><td>Спробуйте запис через бот у шапці профілю вже зараз</td></tr>
+        <tr><td class='cell-day'>30</td><td>Нагадування про бот</td><td>Пояснення цінності</td><td>Коли улюбленцю потрібна допомога — важлива швидкість</td><td>Пост</td><td>Конверсія</td><td>Quick Tips</td><td><a class='table-link' href='content_system/visual_templates.html#quick-tips'>Template</a></td><td><a class='table-link' href='content_system/scripts/day-30.html'>Script</a></td><td>Коли потрібна допомога швидко, переходьте в бот у шапці профілю</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+    </section>
+  </main>
+</body>
+</html>
